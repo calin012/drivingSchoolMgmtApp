@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Admin Dashboard', 'Manage students, slots and registrations', true, false, '')">
+<body>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Admin dashboard</h2>
+                <p class="card-subtitle">Overview and management shortcuts.</p>
+            </div>
+            <span class="kbd">Admin</span>
+        </div>
+
+        <div class="row">
+            <a class="btn btn-primary" th:href="@{/admin/slots}">Manage slots</a>
+            <a class="btn" th:href="@{/admin/registrations}">Registrations</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+            <a class="btn" th:href="@{/admin/students}">Students</a>
+            <a class="btn" th:href="@{/admin/users}">Users</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">Admin capabilities</h2>
+        <p class="card-subtitle">What you can do from here.</p>
+
+        <div class="divider"></div>
+
+        <div class="badge"><span class="dot dot-blue"></span> Create/edit lesson & exam slots</div><br/>
+        <div class="badge"><span class="dot dot-green"></span> View students and their accounts</div><br/>
+        <div class="badge"><span class="dot dot-yellow"></span> Cancel registrations</div><br/>
+        <div class="badge"><span class="dot dot-red"></span> Delete student accounts (with confirm)</div><br/>
+    </div>
+</div>
+
+</body>
+</html>

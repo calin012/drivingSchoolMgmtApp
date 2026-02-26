@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Slots', 'Create and manage lesson/exam slots', true, true, @{/admin})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Slots</h2>
+            <p class="card-subtitle">These are the available lesson/exam time slots students can apply to.</p>
+        </div>
+
+        <div class="row">
+            <a class="btn btn-primary" th:href="@{/admin/slots/new}">+ Create slot</a>
+        </div>
+    </div>
+
+    <div th:if="${param.created}" class="alert alert-success">Slot created.</div>
+    <div th:if="${param.updated}" class="alert alert-success">Slot updated.</div>
+    <div th:if="${param.deleted}" class="alert alert-success">Slot deleted.</div>
+
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Capacity</th>
+            <th>Actions</th>
+        </tr>
+
+        <tr th:each="s : ${slots}">
+            <td th:text="${s.id}"></td>
+
+            <td>
+                <span class="badge">
+                    <span class="dot dot-blue"></span>
+                    <span th:text="${s.type}"></span>
+                </span>
+            </td>
+
+            <td th:text="${s.startTime}"></td>
+            <td th:text="${s.endTime}"></td>
+
+            <td>
+                <span class="badge">
+                    <span class="dot dot-green"></span>
+                    <span th:text="${s.capacity}"></span>
+                </span>
+            </td>
+
+            <td>
+                <div class="row">
+                    <a class="btn" th:href="@{|/admin/slots/${s.id}/edit|}">Edit</a>
+                    <a class="btn btn-danger" th:href="@{|/admin/slots/${s.id}/delete|}">Delete</a>
+                </div>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

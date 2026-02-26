@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Users', 'All platform users', true, true, @{/admin})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Users</h2>
+            <p class="card-subtitle">All accounts (students + admin).</p>
+        </div>
+        <span class="kbd" th:text="'Total: ' + ${#lists.size(users)}">Total</span>
+    </div>
+
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Role</th>
+            <th>Enabled</th>
+        </tr>
+
+        <tr th:each="u : ${users}">
+            <td th:text="${u.id}"></td>
+            <td th:text="${u.username}"></td>
+            <td>
+                <span class="badge">
+                    <span class="dot" th:classappend="${u.role.name()=='ADMIN'} ? ' dot-red' : ' dot-green'"></span>
+                    <span th:text="${u.role}"></span>
+                </span>
+            </td>
+            <td th:text="${u.enabled}"></td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

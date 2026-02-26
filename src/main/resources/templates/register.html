@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Register', 'Create a student account', false, true, @{/login})">
+<body>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Create student account</h2>
+                <p class="card-subtitle">Fill in your details to get started.</p>
+            </div>
+            <span class="kbd">Student only</span>
+        </div>
+
+        <div th:if="${registerError}" class="alert alert-danger" th:text="${registerError}"></div>
+
+        <form class="form" th:action="@{/register}" method="post" th:object="${form}">
+            <div class="field">
+                <div class="label">Username</div>
+                <input class="input" type="text" th:field="*{username}" placeholder="e.g. john123"/>
+                <div class="error" th:if="${#fields.hasErrors('username')}" th:errors="*{username}"></div>
+            </div>
+
+            <div class="field">
+                <div class="label">Password</div>
+                <input class="input" type="password" th:field="*{password}" placeholder="min 6 characters"/>
+                <div class="error" th:if="${#fields.hasErrors('password')}" th:errors="*{password}"></div>
+            </div>
+
+            <div class="grid grid-2">
+                <div class="field">
+                    <div class="label">Name</div>
+                    <input class="input" type="text" th:field="*{name}" placeholder="First name"/>
+                    <div class="error" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
+                </div>
+
+                <div class="field">
+                    <div class="label">Surname</div>
+                    <input class="input" type="text" th:field="*{surname}" placeholder="Last name"/>
+                    <div class="error" th:if="${#fields.hasErrors('surname')}" th:errors="*{surname}"></div>
+                </div>
+            </div>
+
+            <div class="field">
+                <div class="label">CNP</div>
+                <input class="input" type="text" th:field="*{cnp}" placeholder="13 digits"/>
+                <div class="error" th:if="${#fields.hasErrors('cnp')}" th:errors="*{cnp}"></div>
+                <div class="help">CNP must contain exactly 13 digits.</div>
+            </div>
+
+            <div class="field">
+                <div class="label">License category</div>
+                <input class="input" type="text" th:field="*{licenseCategory}" placeholder="B / A2 / etc."/>
+                <div class="error" th:if="${#fields.hasErrors('licenseCategory')}" th:errors="*{licenseCategory}"></div>
+            </div>
+
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+
+            <div class="row">
+                <button class="btn btn-primary" type="submit">Create account</button>
+                <a class="btn" th:href="@{/login}">Back to login</a>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">What happens next</h2>
+        <p class="card-subtitle">After registration you can log in and start scheduling.</p>
+
+        <div class="divider"></div>
+
+        <div class="badge"><span class="dot dot-blue"></span> Schedule lessons and exams</div><br/>
+        <div class="badge"><span class="dot dot-green"></span> View upcoming & past events</div><br/>
+        <div class="badge"><span class="dot dot-yellow"></span> Edit your profile anytime</div><br/>
+        <div class="badge"><span class="dot dot-red"></span> Delete your account with confirmation</div><br/>
+    </div>
+</div>
+
+</body>
+</html>

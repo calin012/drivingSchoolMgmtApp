@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Delete Account', 'This action is permanent', true, true, @{/student})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Delete account</h2>
+            <p class="card-subtitle">This will permanently remove your account.</p>
+        </div>
+        <span class="kbd">Confirm deletion</span>
+    </div>
+
+    <div class="alert alert-danger">
+        <b>Are you sure?</b> This cannot be undone.
+    </div>
+
+    <div class="row">
+        <form th:action="@{/student/delete}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button class="btn btn-danger" type="submit">Yes, delete my account</button>
+        </form>
+
+        <a class="btn" th:href="@{/student}">No, go back</a>
+    </div>
+</div>
+
+</body>
+</html>

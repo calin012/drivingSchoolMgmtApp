@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Error', 'Something went wrong', true, true, @{/student/schedule})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Could not apply</h2>
+            <p class="card-subtitle">Fix the issue and try again.</p>
+        </div>
+        <span class="kbd">Validation</span>
+    </div>
+
+    <div class="alert alert-danger" th:text="${error}"></div>
+
+    <div class="row">
+        <a class="btn btn-primary" th:href="@{/student/schedule}">Back to schedule</a>
+        <a class="btn" th:href="@{/student}">Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

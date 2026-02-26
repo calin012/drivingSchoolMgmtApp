@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Student Dashboard', 'Your driving school space', true, false, '')">
+<body>
+
+<div class="grid grid-2">
+    <div class="card">
+        <div class="card-header">
+            <div>
+                <h2 class="card-title">Student dashboard</h2>
+                <p class="card-subtitle">Quick access to scheduling and your profile.</p>
+            </div>
+            <span class="kbd">Student</span>
+        </div>
+
+        <div class="row">
+            <a class="btn btn-primary" th:href="@{/student/schedule}">Schedule</a>
+            <a class="btn" th:href="@{/student/schedule/my}">My events</a>
+        </div>
+
+        <div class="divider"></div>
+
+        <div class="row">
+            <a class="btn" th:href="@{/student/profile}">View profile</a>
+            <a class="btn" th:href="@{/student/profile/edit}">Edit profile</a>
+            <a class="btn btn-danger" th:href="@{/student/delete}">Delete account</a>
+        </div>
+    </div>
+
+    <div class="card">
+        <h2 class="card-title">What’s next?</h2>
+        <p class="card-subtitle">A few useful shortcuts.</p>
+
+        <div class="divider"></div>
+
+        <div class="badge"><span class="dot dot-blue"></span> Keep your profile up to date</div><br/>
+        <div class="badge"><span class="dot dot-green"></span> Avoid overlaps — the app blocks them</div><br/>
+        <div class="badge"><span class="dot dot-yellow"></span> You can cancel upcoming events</div><br/>
+    </div>
+</div>
+
+</body>
+</html>

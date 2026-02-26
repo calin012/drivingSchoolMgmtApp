@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'My Profile', 'View your stored details', true, true, @{/student})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">My profile</h2>
+            <p class="card-subtitle">These details are linked to your user account.</p>
+        </div>
+        <a class="pill" th:href="@{/student/profile/edit}">Edit</a>
+    </div>
+
+    <div th:if="${param.updated}" class="alert alert-success">
+        Profile updated.
+    </div>
+
+    <div class="grid grid-2">
+        <div class="badge"><span class="dot dot-blue"></span> Username: <b th:text="${student.user.username}"></b></div>
+        <div class="badge"><span class="dot dot-green"></span> License: <b th:text="${student.licenseCategory}"></b></div>
+    </div>
+
+    <div class="divider"></div>
+
+    <table class="table">
+        <tr>
+            <th>Name</th>
+            <td th:text="${student.name}"></td>
+        </tr>
+        <tr>
+            <th>Surname</th>
+            <td th:text="${student.surname}"></td>
+        </tr>
+        <tr>
+            <th>CNP</th>
+            <td th:text="${student.cnp}"></td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

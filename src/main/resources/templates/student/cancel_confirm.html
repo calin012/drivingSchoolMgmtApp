@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Cancel Event', 'Confirm cancellation', true, true, @{/student/schedule/my})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Cancel registration</h2>
+            <p class="card-subtitle">You can reapply later if seats are available.</p>
+        </div>
+        <span class="kbd">Confirm</span>
+    </div>
+
+    <div class="alert alert-warning">
+        <b>Are you sure?</b> This will mark your registration as canceled.
+    </div>
+
+    <div class="row">
+        <form th:action="@{|/student/schedule/cancel/${regId}|}" method="post">
+            <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}"/>
+            <button class="btn btn-danger" type="submit">Yes, cancel</button>
+        </form>
+
+        <a class="btn" th:href="@{/student/schedule/my}">No, go back</a>
+    </div>
+</div>
+
+</body>
+</html>

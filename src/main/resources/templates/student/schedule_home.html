@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Schedule', 'Choose what you want to book', true, true, @{/student})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Schedule</h2>
+            <p class="card-subtitle">Pick a category to see available slots.</p>
+        </div>
+        <a class="pill" th:href="@{/student/schedule/my}">My events</a>
+    </div>
+
+    <div class="row">
+        <a class="btn btn-primary" th:href="@{/student/schedule/practical}">Practical lessons</a>
+        <a class="btn btn-primary" th:href="@{/student/schedule/exam}">Theoretical exams</a>
+        <a class="btn" th:href="@{/student/schedule/my}">My events</a>
+    </div>
+</div>
+
+</body>
+</html>

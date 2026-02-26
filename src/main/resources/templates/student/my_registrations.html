@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'My Events', 'Upcoming and past registrations', true, true, @{/student})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">My events</h2>
+            <p class="card-subtitle">Manage your scheduled lessons and exams.</p>
+        </div>
+        <a class="pill" th:href="@{/student/schedule}">+ Schedule</a>
+    </div>
+
+    <div th:if="${param.applied}" class="alert alert-success">Applied successfully.</div>
+    <div th:if="${param.canceled}" class="alert alert-success">Canceled.</div>
+
+    <table class="table">
+        <tr>
+            <th>Type</th>
+            <th>Start</th>
+            <th>End</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="r : ${regs}">
+            <td th:text="${r.slot.type}"></td>
+            <td th:text="${r.slot.startTime}"></td>
+            <td th:text="${r.slot.endTime}"></td>
+
+            <td>
+                <span th:if="${r.canceled}" class="badge">
+                    <span class="dot dot-yellow"></span> CANCELED
+                </span>
+
+                <span th:if="${!r.canceled and r.slot.endTime.isBefore(now)}" class="badge">
+                    <span class="dot dot-blue"></span> PAST
+                </span>
+
+                <span th:if="${!r.canceled and !r.slot.endTime.isBefore(now)}" class="badge">
+                    <span class="dot dot-green"></span> UPCOMING
+                </span>
+            </td>
+
+            <td>
+                <span th:if="${r.canceled}">
+                    <span class="kbd">—</span>
+                </span>
+
+                <span th:if="${!r.canceled and r.slot.startTime.isBefore(now)}">
+                    <span class="kbd">—</span>
+                </span>
+
+                <span th:if="${!r.canceled and !r.slot.startTime.isBefore(now)}">
+                    <a class="btn btn-danger" th:href="@{|/student/schedule/cancel/${r.id}|}">Cancel</a>
+                </span>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>

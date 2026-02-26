@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="layout :: layout(~{::body}, 'Students', 'All student profiles', true, true, @{/admin})">
+<body>
+
+<div class="card">
+    <div class="card-header">
+        <div>
+            <h2 class="card-title">Students</h2>
+            <p class="card-subtitle">View all student accounts and details.</p>
+        </div>
+        <span class="kbd" th:text="'Total: ' + ${#lists.size(students)}">Total</span>
+    </div>
+
+    <div th:if="${param.deleted}" class="alert alert-success">Student deleted.</div>
+
+    <table class="table">
+        <tr>
+            <th>ID</th>
+            <th>Username</th>
+            <th>Name</th>
+            <th>Surname</th>
+            <th>CNP</th>
+            <th>Category</th>
+            <th>Action</th>
+        </tr>
+
+        <tr th:each="s : ${students}">
+            <td th:text="${s.id}"></td>
+            <td th:text="${s.user.username}"></td>
+            <td th:text="${s.name}"></td>
+            <td th:text="${s.surname}"></td>
+            <td th:text="${s.cnp}"></td>
+            <td>
+                <span class="badge"><span class="dot dot-blue"></span>
+                    <span th:text="${s.licenseCategory}"></span>
+                </span>
+            </td>
+            <td>
+                <a class="btn btn-danger" th:href="@{|/admin/students/${s.id}/delete|}">Delete</a>
+            </td>
+        </tr>
+    </table>
+</div>
+
+</body>
+</html>
